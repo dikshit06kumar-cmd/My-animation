@@ -1,0 +1,20 @@
+{
+  "name": "the-sea-got-a-door",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Vertical story video: the Eastern Scheldt storm surge barrier",
+  "scripts": {
+    "studio": "remotion studio src/index.jsx",
+    "still": "remotion still src/index.jsx SeaGotADoor out/still.png",
+    "render": "remotion render src/index.jsx SeaGotADoor out/full_silent.mp4",
+    "vo": "node scripts/prepare_voiceover.mjs",
+    "pdf": "node scripts/make_pdf.mjs"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.0",
+    "remotion": "^4.0.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "three": "^0.169.0"
+  }
+}

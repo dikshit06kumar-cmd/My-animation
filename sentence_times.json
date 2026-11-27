@@ -1,0 +1,20 @@
+{
+  "source": "estimated",
+  "fps": 30,
+  "note": "Estimated at 3.35 words per second because no voice-over file was present. Run `node scripts/prepare_voiceover.mjs` with voiceover.m4a in the project root to replace this with real sentence times.",
+  "total": 42.99,
+  "sentences": [
+    { "i": 1, "shot": 1, "start": 0.0, "end": 4.78, "words": 14, "text": "One night in 1953, the North Sea broke Zeeland's dikes and drowned 1,836 people." },
+    { "i": 2, "shot": 2, "start": 4.78, "end": 6.87, "words": 8, "text": "A quarter of the Netherlands sits below the sea." },
+    { "i": 3, "shot": 3, "start": 6.87, "end": 10.45, "words": 12, "text": "The plan was a solid dam across the estuary, nine kilometres long." },
+    { "i": 4, "shot": 4, "start": 10.45, "end": 14.63, "words": 14, "text": "But the estuary was a fishery. A wall would kill the mussels and the oysters." },
+    { "i": 5, "shot": 5, "start": 14.63, "end": 17.91, "words": 11, "text": "Then the engineers tried something new: a dam that could open." },
+    { "i": 6, "shot": 6, "start": 17.91, "end": 22.69, "words": 16, "text": "The builders had a complaint: the sea would not stand still while they poured the concrete." },
+    { "i": 7, "shot": 7, "start": 22.69, "end": 29.56, "words": 23, "text": "You see, a door does not have to hold the sea back forever. It only has to hold it back for one afternoon." },
+    { "i": 8, "shot": 8, "start": 29.56, "end": 34.93, "words": 18, "text": "They floated out sixty-five concrete pillars, eighteen thousand tonnes each. Then they hung steel doors, forty-two metres wide." },
+    { "i": 9, "shot": 9, "start": 34.93, "end": 37.02, "words": 7, "text": "So the tide still runs through Zeeland." },
+    { "i": 10, "shot": 10, "start": 37.02, "end": 39.71, "words": 9, "text": "Twenty-eight times since 1986, the doors have shut." },
+    { "i": 11, "shot": 11, "start": 39.71, "end": 42.99, "words": 11, "text": "Zeeland is still below the sea. Just behind a door now." }
+  ],
+  "sentencesCount": 11
+}
