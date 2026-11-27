@@ -21,7 +21,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
 
       - name: Install
         run: npm install --no-audit --no-fund --legacy-peer-deps
@@ -34,18 +33,24 @@ jobs:
         run: |
           set -uo pipefail
           shopt -s nullglob
-          files=(voiceover.m4a voiceover.M4A voiceover.wav voiceover.WAV voiceover.mp3 voiceover.MP3)
+          files=()
+          for f in voiceover voiceover.* Voiceover.*; do
+            case "$f" in
+              *.pdf|*.md|*.png|*.jpg) continue ;;
+            esac
+            [ -f "$f" ] && files+=("$f")
+          done
           if [ ${#files[@]} -gt 0 ]; then
-            echo "found ${files[0]}"
+            echo "found ${files[0]} ($(wc -c < "${files[0]}") bytes)"
             if node scripts/prepare_voiceover.mjs "${files[0]}"; then
               echo "have_audio=1" >> "$GITHUB_OUTPUT"
             else
-              echo "::warning::The voice-over could not be prepared; rendering without it."
+              echo "::warning::The voice-over ${files[0]} could not be prepared; rendering without it. Is it really audio?"
               echo "have_audio=0" >> "$GITHUB_OUTPUT"
             fi
           else
             echo "No voice-over in the repository; rendering on the estimated timing."
-            echo "::warning::No voiceover.m4a in the repository - this render is silent."
+            echo "::warning::No voiceover.* file in the repository - this render is silent."
             echo "have_audio=0" >> "$GITHUB_OUTPUT"
           fi
 

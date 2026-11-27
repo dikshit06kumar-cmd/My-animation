@@ -24,10 +24,21 @@ lines standing inside them; the camera is driven from the frame number.
 
 1. Record the three chapters in one take, pausing about half a second at
    each full stop.
-2. Get the file into this repository, at the top level, named
-   `voiceover.m4a` (or `.wav` / `.mp3`). On the phone: Voice Memos → share
-   → Save to Files, then add it to the project in the Files view.
+2. Get the file to the top level of this repository, named something that
+   starts with `voiceover` (`voiceover.m4a`, `voiceover.mp3`, ...). The
+   extension does not matter to the pipeline: ffmpeg reads the format from
+   the bytes, so a file renamed to `voiceover.any` still works.
 3. Push, or run the `render` workflow from the Actions tab.
+
+Two ways to get it there:
+
+- **In the app:** Files view → `+` → file from the Files app → pick it.
+  This only works if the app accepts audio, and a Voice Memo is not in
+  the Files app until you share it there (`Voice Memos → ··· → Share →
+  Save to Files`).
+- **On github.com, which always works:** open the repository in Safari →
+  *Add file* → *Upload files* → *Choose Files* → browse to the recording →
+  *Commit changes*. The push starts the render workflow by itself.
 
 The workflow runs `node scripts/prepare_voiceover.mjs` first, which:
 
