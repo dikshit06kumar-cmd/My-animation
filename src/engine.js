@@ -54,8 +54,17 @@ const quadFS = /* glsl */ `
   uniform float uMaxBlur;
   varying vec2 vUv;
 
+  // exact inverse of three's packDepthToRGBA (packing.glsl.js)
   float unpackRGBAToDepth(vec4 v) {
-    return dot(v, vec4(1.0, 1.0 / 255.0, 1.0 / 65025.0, 1.0 / 16581375.0));
+    return dot(v, vec4(1.0 / 256.0, 1.0 / 65536.0, 1.0 / 16777216.0, 1.0)) * (255.0 / 256.0);
+  }
+  // A raw ShaderMaterial gets no automatic output conversion, and the colour
+  // buffer reaches this shader already decoded, so the sRGB encode is ours.
+  vec3 encodeSRGB(vec3 c) {
+    c = clamp(c, 0.0, 1.0);
+    vec3 lo = c * 12.92;
+    vec3 hi = 1.055 * pow(c, vec3(1.0 / 2.4)) - 0.055;
+    return mix(lo, hi, step(vec3(0.0031308), c));
   }
   float linearize(float d) {
     float ndc = d * 2.0 - 1.0;
@@ -84,7 +93,7 @@ const quadFS = /* glsl */ `
     float vig = 1.0 - dot(p, p) * 0.85;
     col *= mix(1.0, vig, 0.5);
 
-    gl_FragColor = vec4(col, 1.0);
+    gl_FragColor = vec4(encodeSRGB(col), 1.0);
   }`;
 
 export function shotIndexAt(t) {
@@ -138,14 +147,20 @@ export function createEngine(canvas) {
   });
   colorRT.texture.colorSpace = THREE.SRGBColorSpace;
 
+  // Depth must not be filtered: blending the four channels of a packed depth
+  // is not the same as blending the depth.
   const depthRT = new THREE.WebGLRenderTarget(W / 2, H / 2, {
-    minFilter: THREE.LinearFilter,
-    magFilter: THREE.LinearFilter,
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
     type: THREE.UnsignedByteType,
     format: THREE.RGBAFormat,
   });
 
-  const depthMat = new THREE.MeshDepthMaterial();
+  // RGBA packing stores a true 0..1 window depth. The default packing writes
+  // 1 - z into eight bits, which both inverts the lookup and quantises a 520 m
+  // scene to a few steps, so every pixel came back as "at the near plane" and
+  // the whole frame took the maximum circle of confusion.
+  const depthMat = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking });
 
   const postScene = new THREE.Scene();
   const postCam = new THREE.OrthographicCamera(-1, 1, 1, -1, 0, 1);
