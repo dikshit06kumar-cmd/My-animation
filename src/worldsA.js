@@ -102,13 +102,13 @@ export function world1() {
 
   // the marker post that dates the night
   const post = new THREE.Group();
-  post.add(box({ size: [1.1, 2.2, 0.3], pos: [0, 1.1, 0], color: PALETTE.stone, ink: 0.05 }));
+  post.add(box({ size: [1.1, 3.0, 0.3], pos: [0, 1.5, 0], color: PALETTE.stone, ink: 0.05 }));
   const tex = lettering({ text: '1 FEB', sub: '1953', fg: `#${INK.toString(16)}`, bg: PALETTE.stone, w: 256, h: 512, border: 8, font: 'bold 92px "DejaVu Serif", Georgia, serif', subFont: 'bold 96px "DejaVu Serif", Georgia, serif' });
   const face = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.0), new THREE.MeshBasicMaterial({ map: tex }));
-  face.position.set(0, 1.1, 0.17);
+  face.position.set(0, 1.7, 0.17);
   post.add(face);
-  post.position.set(0.6, 0.9, 2.6);
-  post.rotation.y = 0.31;
+  post.position.set(1.2, 0.9, 2.6);
+  post.rotation.y = 0.55;
   g.add(post);
 
   g.add(lampPost({ pos: [6.6, 0.9, 6.4], h: 3.4, lit: false }));
@@ -170,7 +170,7 @@ export function world2() {
     blade.rotation.z = (i * Math.PI) / 2;
     mill.add(blade);
   }
-  mill.position.set(-12, 0, 2);
+  mill.position.set(-7.5, 0, 2);
   g.add(mill);
 
   // the stone that gives the number in the voice-over a place to live
@@ -184,7 +184,7 @@ export function world2() {
 
   // one person, small, so the water behind him reads as high
   const villager = character({ pal: 'keeper' });
-  villager.position.set(2.4, 0, -0.6);
+  villager.position.set(-2.0, 0, 3.4);
   villager.rotation.y = -0.5;
   g.add(villager);
   ticks.push((t) => villager.userData.tick(t, { yaw: -0.5, sway: 0.3 }));
@@ -250,10 +250,10 @@ export function world3() {
     ctx.lineWidth = 4;
     ctx.strokeRect(w * 0.02, h * 0.02, w * 0.96, h * 0.96);
     ctx.fillStyle = `#${INK.toString(16)}`;
-    ctx.font = 'bold 44px "DejaVu Serif", Georgia, serif';
+    ctx.font = 'bold 60px "DejaVu Serif", Georgia, serif';
     ctx.textAlign = 'left';
     ctx.fillText('DELTA PLAN', w * 0.05, h * 0.14);
-    ctx.font = '26px "DejaVu Sans", Arial, sans-serif';
+    ctx.font = '36px "DejaVu Sans", Arial, sans-serif';
     ctx.fillText('OOSTERSCHELDE', w * 0.05, h * 0.2);
     ctx.fillText('9 km', w * 0.66, h * 0.53);
   });

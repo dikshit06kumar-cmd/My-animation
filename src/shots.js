@@ -37,8 +37,8 @@ export const DEFS = [
     fog: { color: 0xd9d3c0, near: 22, far: 190 },
     light: { dir: [-0.7, 0.9, 0.55], color: 0xfff0d0, intensity: 2.6, hemiSky: 0xcfe0e6, hemiGround: 0x8b8a63, hemi: 0.9, shadow: 45 },
     cam: [
-      { beat: 0.0, pos: [-5.4, 2.3, 12.0], look: [-1.0, 1.6, 4.0] },
-      { beat: 1.0, pos: [-4.2, 2.1, 11.2], look: [0.6, 1.4, 3.0] },
+      { beat: 0.0, pos: [-4.0, 2.6, 20.0], look: [-2.0, 2.2, 2.0] },
+      { beat: 1.0, pos: [-3.2, 2.4, 19.0], look: [-1.0, 2.0, 1.0] },
     ],
   },
   {
@@ -49,9 +49,9 @@ export const DEFS = [
     fog: { color: 0x8a7f6e, near: 12, far: 70 },
     light: { dir: [-0.5, 1.0, 0.6], color: 0xffe9c4, intensity: 1.8, hemiSky: 0xe8dcc0, hemiGround: 0x6b5a40, hemi: 0.8, shadow: 24 },
     cam: [
-      { beat: 0.0, pos: [1.4, 2.6, 7.6], look: [-0.3, 1.5, 0.0] },
-      { beat: 0.55, pos: [0.6, 2.2, 5.4], look: [-0.2, 1.35, -0.6] },
-      { beat: 1.0, pos: [0.1, 2.0, 3.6], look: [-0.1, 1.3, -1.2] },
+      { beat: 0.0, pos: [2.4, 5.4, 5.8], look: [-0.3, 1.1, -1.3] },
+      { beat: 0.55, pos: [1.7, 4.4, 4.8], look: [-0.4, 1.12, -1.5] },
+      { beat: 1.0, pos: [1.0, 3.5, 4.0], look: [-0.6, 1.15, -1.7] },
     ],
   },
   {
