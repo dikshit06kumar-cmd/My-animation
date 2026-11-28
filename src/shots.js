@@ -20,9 +20,9 @@ export const DEFS = [
     shot: 1,
     origin: [0, 0, 0],
     build: () => world1(),
-    sky: { top: 0x2b3138, bottom: 0x6d6a5c },
-    fog: { color: 0x363c42, near: 8, far: 130 },
-    light: { dir: [-0.55, 1.0, 0.5], color: 0xdfe6e2, intensity: 1.7, hemiSky: 0x424a52, hemiGround: 0x2a2620, hemi: 0.55, shadow: 40 },
+    sky: { top: 0x1b2127, bottom: 0x3c4249 },
+    fog: { color: 0x252b31, near: 8, far: 130 },
+    light: { dir: [-0.55, 1.0, 0.5], color: 0xa8b8c6, intensity: 0.5, hemiSky: 0x2c3641, hemiGround: 0x1a1714, hemi: 0.22, shadow: 40 },
     cam: [
       { beat: 0.0, pos: [6.0, 2.6, 6.0], look: [-1.0, 4.8, -5.5] },
       { beat: 0.57, pos: [4.4, 3.4, 8.6], look: [-1.0, 4.4, -5.0] },
@@ -75,9 +75,9 @@ export const DEFS = [
     fog: { color: 0xa9a99a, near: 14, far: 80 },
     light: { dir: [-0.45, 1.0, 0.55], color: 0xfff2d2, intensity: 2.2, hemiSky: 0xdde3e0, hemiGround: 0x7a7466, hemi: 0.85, shadow: 26 },
     cam: [
-      { beat: 0.0, pos: [3.6, 4.0, 8.4], look: [-0.6, 2.4, 0.0] },
-      { beat: 0.6, pos: [1.6, 2.6, 6.2], look: [-1.2, 1.4, -1.0] },
-      { beat: 1.0, pos: [0.4, 1.9, 4.4], look: [-1.8, 1.2, -1.6] },
+      { beat: 0.0, pos: [2.6, 3.8, 8.6], look: [0.2, 2.6, -1.2] },
+      { beat: 0.6, pos: [1.6, 2.7, 6.4], look: [-0.4, 1.7, -0.6] },
+      { beat: 1.0, pos: [0.6, 2.0, 5.4], look: [-2.4, 1.3, 0.2] },
     ],
   },
   {
@@ -99,11 +99,11 @@ export const DEFS = [
     build: () => world7(),
     sky: { top: 0x9fb6bd, bottom: 0xf1dfc1 },
     fog: { color: 0xc9d3cd, near: 45, far: 330 },
-    light: { dir: [0.7, 0.75, 0.4], color: 0xffe3b0, intensity: 2.8, hemiSky: 0xc7d6d8, hemiGround: 0x5c5346, hemi: 0.7, shadow: 70 },
+    light: { dir: [-0.6, 0.75, 0.5], color: 0xffe3b0, intensity: 2.8, hemiSky: 0xc7d6d8, hemiGround: 0x5c5346, hemi: 0.7, shadow: 70 },
     cam: [
-      { beat: 0.0, pos: [-22.0, 24.6, 10.0], look: [6.0, 19.5, 0.0] },
-      { beat: 0.55, pos: [-14.0, 23.4, 7.5], look: [12.0, 17.5, 0.0] },
-      { beat: 1.0, pos: [-6.0, 22.4, 5.5], look: [18.0, 15.5, 0.0] },
+      { beat: 0.0, pos: [-8.0, 7.5, 26.0], look: [55.0, 13.0, -1.0] },
+      { beat: 0.55, pos: [-5.0, 7.9, 21.0], look: [62.0, 12.4, -1.0] },
+      { beat: 1.0, pos: [-2.0, 8.2, 16.0], look: [70.0, 12.0, -1.0] },
     ],
   },
   {

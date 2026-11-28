@@ -70,10 +70,10 @@ export function world8() {
   // one pillar, one door, and the gap the door leaves when it is raised
   g.add(pillar({ pos: [0, 0, 0], number: null }));
   g.add(pillar({ pos: [SPACING, 0, 0], number: 71 }));
-  const door = doorPanel({ pos: [SPACING * 0.5, 0, 0], angle: 1.28 });
+  // the door half down, so the "42 m" stencil on its face can be read
+  const door = doorPanel({ pos: [SPACING * 0.5, 0, 0], angle: 0.55, label: '42 m' });
   g.add(door);
   g.add(stencilOn({ text: '18 000 t', w: 3.4, h: 1.5, pos: [SPACING, PILLAR_H * 0.44, 1.83], color: '#252122', font: 'bold 120px "DejaVu Sans", Arial, sans-serif' }));
-  g.add(stencilOn({ text: '42 m', w: 4.2, h: 1.8, pos: [SPACING * 0.5, 2.2, 1.2], color: '#252122', font: 'bold 120px "DejaVu Sans", Arial, sans-serif' }));
 
   // a coaster threading the gap behind
   const ship = coaster({ pos: [-70, 0.4, -34], rot: [0, 0, 0], scale: 1.1 });

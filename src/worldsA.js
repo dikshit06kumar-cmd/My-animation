@@ -107,8 +107,8 @@ export function world1() {
   const face = new THREE.Mesh(new THREE.PlaneGeometry(1.0, 2.0), new THREE.MeshBasicMaterial({ map: tex }));
   face.position.set(0, 1.1, 0.17);
   post.add(face);
-  post.position.set(3.4, 0.9, 5.0);
-  post.rotation.y = -0.18;
+  post.position.set(0.6, 0.9, 2.6);
+  post.rotation.y = 0.31;
   g.add(post);
 
   g.add(lampPost({ pos: [6.6, 0.9, 6.4], h: 3.4, lit: false }));

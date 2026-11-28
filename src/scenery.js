@@ -44,7 +44,7 @@ export function pillar({ pos = [0, 0, 0], number = null, wet = true }) {
 }
 
 /** A steel door on its hinge beam: 0 closed, ~1.45 raised and open. */
-export function doorPanel({ pos = [0, 0, 0], angle = 1.35, cols = 3 }) {
+export function doorPanel({ pos = [0, 0, 0], angle = 1.35, cols = 3, label = null }) {
   const pivot = new THREE.Group();
   pivot.position.set(pos[0], pos[1] + DOOR_H, pos[2]);
   const slab = new THREE.Group();
@@ -59,6 +59,19 @@ export function doorPanel({ pos = [0, 0, 0], angle = 1.35, cols = 3 }) {
     slab.add(box({ size: [0.34, DOOR_H * 0.94, 1.02], pos: [x, -DOOR_H / 2, 0], color: PALETTE.steel, ink: 0.045 }));
   }
   pivot.add(slab);
+  // the stencil rides the slab, so the label stays on the door at any angle
+  if (label) {
+    slab.add(
+      stencilOn({
+        text: label,
+        w: DOOR_W * 0.18,
+        h: DOOR_W * 0.078,
+        pos: [0, -DOOR_H * 0.5, 0.47],
+        color: '#252122',
+        font: 'bold 120px "DejaVu Sans", Arial, sans-serif',
+      })
+    );
+  }
   pivot.userData.slab = slab;
   pivot.userData.setAngle = (a) => {
     pivot.rotation.x = -a;
