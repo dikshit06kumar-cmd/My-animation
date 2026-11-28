@@ -93,7 +93,7 @@ jobs:
             n=$(printf '%02d' "$i")
             npx remotion ffmpeg -v error -y -ss "$at" -i out/final.mp4 -frames:v 1 -vf scale=270:480 "out/shot_$n.png"
           done < out/marks.txt
-          npx remotion ffmpeg -v error -y -start_number 1 -i out/shot_%02d.png -filter_complex tile=4x3:margin=8:padding=8:color=0x2b2b2b out/contact_sheet.png
+          npx remotion ffmpeg -v error -y -start_number 1 -i out/shot_%02d.png -vf "tile=layout=4x3:margin=8:padding=8:color=0x2b2b2b" out/contact_sheet.png
 
       - name: Voice-over script as a PDF
         run: node scripts/make_pdf.mjs
