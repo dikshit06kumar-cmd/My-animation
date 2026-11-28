@@ -93,17 +93,26 @@ jobs:
             n=$(printf '%02d' "$i")
             npx remotion ffmpeg -v error -y -ss "$at" -i out/final.mp4 -frames:v 1 -vf scale=270:480 "out/shot_$n.png"
           done < out/marks.txt
-          npx remotion ffmpeg -v error -y -start_number 1 -i out/shot_%02d.png -vf "tile=layout=4x3:margin=8:padding=8:color=0x2b2b2b" out/contact_sheet.png
+          # The ffmpeg bundled with Remotion has no `tile` filter, so the grid
+          # is laid out with ImageMagick (installed on the runner; fetched only
+          # if it is missing).
+          if ! command -v montage >/dev/null; then
+            sudo apt-get update -qq && sudo apt-get install -y -qq imagemagick
+          fi
+          montage out/shot_*.png -tile 4x3 -geometry +8+8 -background '#2b2b2b' out/contact_sheet.png
+          echo "contact sheet: $(identify out/contact_sheet.png 2>/dev/null || wc -c < out/contact_sheet.png)"
 
       - name: Voice-over script as a PDF
         run: node scripts/make_pdf.mjs
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: video
           path: |
             out/final.mp4
             out/contact_sheet.png
+            out/shot_*.png
             out/probe.txt
             voiceover.pdf
           if-no-files-found: warn
